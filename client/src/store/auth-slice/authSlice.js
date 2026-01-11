@@ -36,6 +36,7 @@ const loginUser = createAsyncThunk('auth/login',
     
       sessionStorage.setItem("user", JSON.stringify(user));
       // return user;
+      // console.log("Login response data:", response.data);
     return response.data;
   }
 )

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import ban1 from '../../assets/ban1.webp'
+import ban1 from '../../assets/ban1.jpg'
 import ban2 from '../../assets/ban2.jpg'
 import ban3 from '../../assets/ban3.jpg'
 
@@ -33,17 +33,13 @@ const categoriesWithIcon = [
   { id: 'men', label: 'Men', icon: ShirtIcon },
   { id: 'women', label: 'Women', icon: CloudLightning },
   { id: 'kids', label: 'Kids', icon: BabyIcon },
-  { id: 'accessories', label: 'Accessories', icon: WatchIcon },
-  { id: 'footwear', label: 'Footwear', icon: UmbrellaIcon },
 ]
 
 const brandsWithIcon = [
   { id: "nike", label: "Nike", icon: Shirt },
   { id: "adidas", label: "Adidas", icon: WashingMachine },
   { id: "puma", label: "Puma", icon: ShoppingBasket },
-  { id: "levi", label: "Levi's", icon: Airplay },
-  { id: "zara", label: "Zara", icon: Images },
-  { id: "h&m", label: "H&M", icon: Heater },
+  
 ];
 
 const Home = () => {
@@ -51,6 +47,7 @@ const Home = () => {
   const slides = [ban1, ban2, ban3]
   const dispatch = useDispatch()
   const [open, setOpen] = useState(false)
+  const{cartItems}=useSelector((state)=>state.shopCart)
   const { productList ,productDetails} = useSelector((state) => state.shopProducts)
   const { user } = useSelector((state) => state.auth)
   useEffect(() => {
@@ -70,30 +67,50 @@ const Home = () => {
   function handleGetProductDetails(getCurrentProductId) {
     // console.log(getCurrentProductId);
     dispatch(fetchAllProductDetails(getCurrentProductId))
+    console.log(productList);
+    
 
   }
   // console.log('Products:', productList)
-  function handleAddToCart(getCurrentProductId) {
-    console.log(user.userId);
+  function handleAddToCart(getCurrentProductId, getTotalStock) {
+  const getCartItems = cartItems || [];
 
-    // console.log(getCurrentProductId);
-    dispatch(addToCart({
-      userId: user?.userId,
-      productId: getCurrentProductId,
-      quantity: 1,
-    })).then(data => {
-      if (data?.payload?.success) {
-        dispatch(fetchCartItems(user?.userId))
-        toast.error(data?.payload?.message || "Product added to Cart",
-          {
-            duration: 3000,
-            position: 'top-center',
-          }
+  const indexOfCurrItem = getCartItems.findIndex(
+    item => item.productId?._id === getCurrentProductId
+  );
 
-        );
-      }})
+  const currentQuantity = indexOfCurrItem > -1
+    ? getCartItems[indexOfCurrItem].quantity
+    : 0;
 
+  const newQuantity = currentQuantity + 1;
+
+  if (newQuantity > getTotalStock) {
+    return toast.error(`Only ${getTotalStock} items available. You've already added ${currentQuantity}.`, {
+      duration: 3000,
+      position: 'top-center',
+    });
   }
+
+  dispatch(addToCart({
+    userId: user?.userId,
+    productId: getCurrentProductId,
+    quantity: 1,
+  })).then((data) => {
+    if (data?.payload?.success) {
+      dispatch(fetchCartItems(user?.userId));
+      toast.success(data?.payload?.message || "Product added to Cart", {
+        duration: 3000,
+        position: 'top-center',
+      });
+    } else {
+      toast.error("Failed to add product", {
+        duration: 3000,
+        position: 'top-center',
+      });
+    }
+  });
+}
 
   useEffect(() => {
     if (productDetails !== null) setOpen(true)
@@ -123,50 +140,7 @@ const Home = () => {
   </div>
 
   {/* Shop by Category Section */}
-  <section className="py-16 bg-gray-50">
-    <div className="container mx-auto px-4">
-      <h2 className="text-3xl font-semibold text-center mb-12 text-gray-800">
-        Shop by Category
-      </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
-        {categoriesWithIcon.map((item) => (
-          <Card
-            onClick={() => handleNavigateToListingPage(item, 'category')}
-            key={item.id}
-            className="cursor-pointer hover:shadow-lg hover:scale-105 transition-transform duration-300 rounded-lg overflow-hidden"
-          >
-            <CardContent className="flex flex-col items-center justify-center p-6 space-y-3">
-              <item.icon className="w-10 h-10 text-blue-600" />
-              <p className="text-sm font-medium text-gray-700">{item.label}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  {/* Shop by Brand Section */}
-  <section className="py-16 bg-gray-50">
-    <div className="container mx-auto px-4">
-      <h2 className="text-3xl font-semibold text-center mb-12 text-gray-800">
-        Shop by Brand
-      </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
-        {brandsWithIcon.map((item) => (
-          <Card
-            onClick={() => handleNavigateToListingPage(item, 'brand')}
-            key={item.id}
-            className="cursor-pointer hover:shadow-lg hover:scale-105 transition-transform duration-300 rounded-lg overflow-hidden"
-          >
-            <CardContent className="flex flex-col items-center justify-center p-6 space-y-3">
-              <item.icon className="w-10 h-10 text-blue-600" />
-              <p className="text-sm font-medium text-gray-700">{item.label}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
 
   {/* Feature Product Section */}
   <section className="py-16 bg-white">

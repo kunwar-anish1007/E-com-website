@@ -110,19 +110,24 @@ const Address = ({setCurrentSelectedAddress}) => {
 
   return (
     <Card>
-      <div className='mb-5 p-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2'>
-        {
-          addressList && addressList.length > 0 ?
-            addressList.map((singleAddressItem) => (
-              <AddressCard
-                handleEditAddress={handleEditAddress}
-                handleDeleteAddress={handleDeleteAddress}
-                addressInfo={singleAddressItem}
-                setCurrentSelectedAddress={setCurrentSelectedAddress}
-                 />
-            )) : null
-        }
+    <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  {addressList && addressList.length > 0 ? (
+    addressList.map((singleAddressItem, index) => (
+      <div
+        key={index}
+        className="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-all duration-300"
+      >
+        <AddressCard
+          handleEditAddress={handleEditAddress}
+          handleDeleteAddress={handleDeleteAddress}
+          addressInfo={singleAddressItem}
+          setCurrentSelectedAddress={setCurrentSelectedAddress}
+        />
       </div>
+    ))
+  ) : null}
+</div>
+
       <CardHeader>
         <CardTitle>{
           currEditedId !== null ? "Edit  " : "Add"

@@ -49,29 +49,36 @@ function MenuItems({setOpen}) {
 const Sidebar = ({ open, setOpen }) => {
   const navigate = useNavigate();
   return (
-    <div className=''>
-      <Sheet open={open} onOpenChange={setOpen} >
-        <SheetContent side='left' className='w-64 bg-gray-50'>
-          <div className='flex flex-col h-full'>
-            <SheetHeader className='border-b '>
-              <SheetTitle className='flex gap-2 mt-5 mb-5' >
-                <ChartNoAxesCombined size={30} className='mb-2' />
-                <span className='text-xl font-extrabold'>Admin Panel</span>
-              </SheetTitle>
-            </SheetHeader>
-            <MenuItems setOpen={setOpen} />
-          </div>
-        </SheetContent>
-      </Sheet>
-      <aside className='hidden w-64 flex-col border-r bg-background p-6 lg:flex'>
-        <div className='flex items-center gap-2 cursor-pointer'
-          onClick={() => navigate('/admin/dashboard')}>
-          <ChartNoAxesCombined size={30} />
-          <h1 className='text-xl font-extrabold'>Admin Panel</h1>
-        </div>
-        <MenuItems />
-      </aside>
+    <div className="flex h-screen bg-gray-50">
+  {/* Mobile Drawer */}
+  <Sheet open={open} onOpenChange={setOpen}>
+    <SheetContent side="left" className="w-64 bg-white shadow-lg">
+      <div className="flex flex-col h-full">
+        <SheetHeader className="border-b">
+          <SheetTitle className="flex items-center gap-2 mt-5 mb-5">
+            <ChartNoAxesCombined size={28} className="text-blue-600" />
+            <span className="text-xl font-extrabold">Admin Panel</span>
+          </SheetTitle>
+        </SheetHeader>
+        <MenuItems setOpen={setOpen} />
+      </div>
+    </SheetContent>
+  </Sheet>
+
+  {/* Desktop Sidebar */}
+  <aside className="hidden lg:flex flex-col w-64 border-r bg-white p-6 shadow-md">
+    <div
+      className="flex items-center gap-2 cursor-pointer mb-8"
+      onClick={() => navigate('/admin/dashboard')}
+    >
+      <ChartNoAxesCombined size={28} className="text-blue-600" />
+      <h1 className="text-xl font-extrabold">Admin Panel</h1>
     </div>
+    <MenuItems />
+  </aside>
+
+</div>
+
   )
 }
 

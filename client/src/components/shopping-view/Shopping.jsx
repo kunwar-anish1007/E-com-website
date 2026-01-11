@@ -4,7 +4,7 @@ import Header from './Header'
 
 const Shopping = () => {
   return (
-    <div className='flex flex-col bg-white overflow-hidden'>
+    <div className='flex flex-col bg-gray overflow-hidden'>
       <Header />
       <main className='flex-col flex w-full'>
         <Outlet />

@@ -20,14 +20,14 @@ const Login = () => {
         toast.error(response?.payload?.message || "Registration failed",
           {
             duration: 3000,
-            position: 'top-center',
+            position: 'top-right',
           }
         );
       } else {
         toast.error(response?.payload?.message || "Unauthorized",
           {
             duration: 3000,
-            position: 'top-center',
+            position: 'top-right',
           }
         );
       }

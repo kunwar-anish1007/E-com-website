@@ -1,4 +1,4 @@
-import { HouseIcon, LogOut, Menu, ShoppingCart, UserCog } from 'lucide-react'
+import { HouseIcon, Lock, LogOut, Menu, ShoppingCart, UserCog } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet'
@@ -16,31 +16,41 @@ import { Label } from '../ui/label'
 
 
 function MenuItem() {
-  const[searchParams,setSeacrchParam]=useSearchParams()
-  const navigate = useNavigate()
-  const location = useLocation()
+  const [searchParams, setSeacrchParam] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const handleNavigate = (getCurr) => {
     sessionStorage.removeItem('Filters');
-    const currentFilter = getCurr.id !== 'home' && getCurr.id!=='product' &&  getCurr.id!=='search' ?
-      {
-        category: [getCurr.id]
-      } : null
-    sessionStorage.setItem('Filters', JSON.stringify(currentFilter))
-    location.pathname.includes('listing') 
-    && currentFilter!== null ?
-    setSeacrchParam(new URLSearchParams(`?category=${getCurr.id}`)): navigate(getCurr.path)
-  }
-  return (
-    <nav className='flex flex-col mb-3 lg:mb-0 lg:items-center gap-6 lg:flex-row'>
-      {
-        shoppingViewHeaderItems.map(menuItem =>
-          <Label key={menuItem.id}
-            onClick={() => handleNavigate(menuItem)}
-            className='text-sm font-medium'>{menuItem.label}</Label>)
-      }
+    const currentFilter =
+      getCurr.id !== 'home' &&
+      getCurr.id !== 'product' &&
+      getCurr.id !== 'search'
+        ? { category: [getCurr.id] }
+        : null;
 
-    </nav>
-  )
+    sessionStorage.setItem('Filters', JSON.stringify(currentFilter));
+
+    location.pathname.includes("listing") && currentFilter !== null
+      ? setSeacrchParam(new URLSearchParams(`?category=${getCurr.id}`))
+      : navigate(getCurr.path);
+  };
+
+  return (
+    <div className="bg-gray-30 border-b border-gray-200 px-4 py-3">
+      <nav className="flex overflow-x-auto scrollbar-hide space-x-1">
+        {shoppingViewHeaderItems.map((menuItem) => (
+          <button
+            key={menuItem.id}
+            onClick={() => handleNavigate(menuItem)}
+            className="flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium text-gray-700 bg-white border border-gray-300 shadow-sm hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 whitespace-nowrap"
+          >
+            {menuItem.label}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
 }
 
 function HeaderRightContent() {
@@ -125,8 +135,8 @@ const Header = () => {
       <header className='sticky top-0 z-40 w-full border-b bg-background'>
         <div className='flex h-16 items-center justify-between px-4 md:px-6'>
           <Link className='flex items-center gap-2' to='/shop/home'>
-            <HouseIcon className='h-6 w-6' />
-            <span className='font-bold'>Ecommerce</span>
+            <Lock className='h-6 w-6' />
+            <span className='font-bold'>Jutta Pasal</span>
           </Link>
           <Sheet>
             <SheetTrigger asChild>

@@ -81,7 +81,7 @@ const ProductDetails = ({ open, setOpen, productDetails }) => {
 
 
     dispatch(addToCart({
-      userId: user.id,
+      userId: user.userId,
       productId: getCurrentId,
       quantity: 1
     })).then((data) => {
@@ -90,7 +90,7 @@ const ProductDetails = ({ open, setOpen, productDetails }) => {
           duration: 3000,
           position: "top-center",
         });
-        dispatch(fetchCartItems(user.id)); // fetch updated cart
+        dispatch(fetchCartItems(user.userId)); // fetch updated cart
       } else {
         toast.error("Failed to add product", {
           duration: 3000,

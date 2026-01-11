@@ -19,7 +19,7 @@ const Register = () => {
   const onSubmit = (e) => {
     e.preventDefault();
     dispatch(registerUser(formData)).then((data)=>{
-      // console.log(data);
+      console.log(data);
       if(data?.payload?.success === true){
         toast.success(data?.payload?.message || "Registration successful",
           {
